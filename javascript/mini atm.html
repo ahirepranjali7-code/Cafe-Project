@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function atm()
+        {
+            var balance=50000;
+            var pin=parseInt(prompt("Enter your pin"));
+            if(pin==1234)
+        {
+            var choise= parseInt(prompt("Choice opetation:\n1.check balance \n2.withdraw \n3.Deposit \n4.Exit"));
+            switch(choise)
+            {
+                case 1:alert("Your balance is:"+balance);
+                       break;
+                case 2:var amount=parseInt(prompt("Enter withdraw amount:"));
+                if(amount<=balance){
+                    var updatebalance=balance-amount;
+                    alert("Your updated balance"+updatebalance);
+                }
+                       break;
+                case 3:var amount=parseInt(prompt("Enter Deposit amount:"));
+                    var updatebalance=balance+amount;
+                    alert("Your updated balance"+updatebalance);
+                       break;
+                case 4:alert("Exit");
+                       break;
+                default:alert("invalid");
+            }
+        }
+        else
+        {
+            alert("Incorect Pin");
+        }
+        }
+        atm();
+    </script>
+</body>
+</html>

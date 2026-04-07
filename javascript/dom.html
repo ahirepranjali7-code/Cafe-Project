@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>getElementById program</h1>
+    <h2 id="demo">hello Babyyy❤️</h2>
+    <button onclick="msg();">I am here</button>
+    <script>
+function msg(){
+    document.getElementById("demo").innerHTML="hello pranjali🦩";
+}
+    </script>
+    <hr>
+    <h1>getElementByClassName program</h1>
+    <h1 class="p">hello Babyyy❤️</h1>
+    <h2 class="p">nashik❤️</h1>
+    <button onclick="msg();">I am here</button>
+    <script>
+    function msg(){
+    var result=document.getElementsByTagName("h1");
+    result[0].innerHTML="helloooo pranjali";
+    result[1].style.color="brown";
+    }
+    </script>
+    <hr>
+</body>
+</html>

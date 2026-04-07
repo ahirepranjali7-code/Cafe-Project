@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranjali’s Cafe</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', Times, serif;
+}
+body{background:#fff;}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#dfb693;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo img{width:45px;height:45px;border-radius:50%;}
+.menu a{
+    text-decoration:none;
+    margin-left:18px;
+    font-size:18px;
+    color:black;
+    position:relative;
+}
+.menu a::after{
+    content:"";
+    width:0;height:2px;
+    background:black;
+    position:absolute;
+    left:0;bottom:-4px;
+    transition:.3s;
+}
+.menu a:hover::after,
+.menu a.active::after{width:100%;}
+
+/* HERO */
+.hero{
+    height:90vh;
+    background:url("welc.webp") center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+.hero-content{
+    color:#fff;
+    text-align:center;
+    z-index:1;
+    animation:fadeUp 1.5s;
+}
+.hero-content h1{font-size:55px;}
+.hero-content p{font-size:20px;margin:15px 0 25px;}
+.hero-content a{
+    padding:12px 30px;
+    background:#d35400;
+    color:#fff;
+    text-decoration:none;
+    border-radius:25px;
+    transition:.3s;
+}
+.hero-content a:hover{
+    background:#b84300;
+    transform:scale(1.05);
+}
+
+/* ABOUT */
+.about-home{
+    background:#f8f3ef;
+    padding:80px 40px;
+}
+.about-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+.about-text h2{font-size:36px;margin-bottom:15px;}
+.about-text p{font-size:18px;line-height:1.7;margin-bottom:15px;}
+.about-text a{
+    display:inline-block;
+    padding:12px 28px;
+    background:#6b3e26;
+    color:white;
+    text-decoration:none;
+    border-radius:25px;
+    transition:.3s;
+}
+.about-text a:hover{
+    background:#d35400;
+    transform:scale(1.05);
+}
+
+/* FEATURE CARDS – FIXED */
+.about-features{display:flex;flex-direction:column;gap:22px;}
+
+.feature-card{
+    text-decoration:none;
+    color:inherit;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:22px;
+    background:linear-gradient(135deg,#fff,#f7ede3);
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+    position:relative;
+    transition:.4s;
+}
+.feature-card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;
+    width:6px;height:100%;
+    background:#d35400;
+}
+.feature-card:hover{
+    transform:translateX(10px);
+}
+
+.icon{
+    width:70px;height:70px;
+    border-radius:50%;
+    background:#6b3e26;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+}
+
+.feature-content h3{color:#6b3e26;margin-bottom:6px;}
+.feature-content p{font-size:16px;margin-bottom:6px;}
+.feature-content span{
+    font-size:14px;
+    color:#777;
+    font-style:italic;
+}
+
+/* FOOTER */
+.footer{
+    background:#2b1a0f;
+    color:#eee;
+    padding:60px 40px 20px;
+}
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+.footer h3{color:#f3c89b;margin-bottom:15px;}
+.footer-links a{
+    display:block;
+    text-decoration:none;
+    color:#eee;
+    margin-bottom:10px;
+    transition:.3s;
+}
+.footer-links a:hover{color:#f3c89b;padding-left:6px;}
+.footer-social span{
+    width:40px;height:40px;
+    background:#6b3e26;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    margin-right:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+.footer-social span:hover{
+    background:#d35400;
+    transform:translateY(-5px);
+}
+.footer-bottom{
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    font-size:14px;
+    color:#ccc;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .about-container,.footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+    .hero-content h1{font-size:40px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="p.jpg">
+        <h2>Pranjali’s Cafe</h2>
+    </div>
+    <div class="menu">
+        <a class="active">Home</a>
+        <a href="c_about.html">About</a>
+        <a href="c_menu.html">Menu</a>
+        <a href="c_gallery.html">Gallery</a>
+        <a href="c_contact.html">Contact</a>
+    </div>
+</div>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Pranjali’s Cafe</h1>
+        <p>Where every sip feels like home</p>
+        <a href="c_menu.html">Explore Menu</a>
+    </div>
+</section>
+
+<section class="about-home">
+<div class="about-container">
+
+<div class="about-text">
+    <h2>About Our Cafe</h2>
+    <p>Pranjali’s Cafe is a cozy place made for people who love good coffee, tasty food, and peaceful moments.</p>
+    <p>Every visit is designed to feel warm, calm, and memorable.</p>
+    <a href="c_about.html">Read More</a>
+</div>
+
+<div class="about-features">
+
+<a href="coffeetype.html" class="feature-card">
+    <div class="icon">☕</div>
+    <div class="feature-content">
+        <h3>Fresh Coffee</h3>
+        <p>Handcrafted coffee brewed daily</p>
+        <span>Since 2024</span>
+    </div>
+</a>
+
+<div class="feature-card">
+    <div class="icon">🍰</div>
+    <div class="feature-content">
+        <h3>Homemade Food</h3>
+        <p>Fresh snacks & desserts</p>
+        <span>Daily Special</span>
+    </div>
+</div>
+
+<div class="feature-card">
+    <div class="icon">🏡</div>
+    <div class="feature-content">
+        <h3>Cozy Ambience</h3>
+        <p>Relax & connect peacefully</p>
+        <span>Feel at Home</span>
+    </div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="footer-container">
+<div>
+    <h3>Pranjali’s Cafe</h3>
+    <p>Brewing happiness one cup at a time.</p>
+</div>
+<div class="footer-links">
+    <h3>Quick Links</h3>
+    <a href="#">Home</a>
+    <a href="c_about.html">About</a>
+    <a href="c_menu.html">Menu</a>
+    <a href="c_gallery.html">Gallery</a>
+    <a href="c_contact.html">Contact</a>
+</div>
+<div>
+    <h3>Contact</h3>
+    <p>📍 Maharashtra, India</p>
+    <p>📞 +91 98765 43210</p>
+    <div class="footer-social">
+        <span>📷</span><span>📘</span><span>💬</span>
+    </div>
+</div>
+</div>
+<div class="footer-bottom">
+© 2026 Pranjali’s Cafe | Made with ☕ & ❤️
+</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu | Pranjali’s Cafe</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+body {
+    background: #f6f2ee;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #dfb693;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.brand img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+.nav-links a {
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 18px;
+    color: black;
+    position: relative;
+}
+.nav-links a::after {
+    content: "";
+    width: 0;
+    height: 2px;
+    background: black;
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 40vh;
+    background: url("a.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+.hero h1 {
+    color: white;
+    font-size: 48px;
+    z-index: 1;
+}
+
+/* ===== MENU SECTION ===== */
+.menu-section {
+    padding: 50px 40px;
+}
+.menu-section h2 {
+    margin-bottom: 25px;
+    color: #4a2c14;
+    font-size: 32px;
+}
+
+/* ===== GRID ===== */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+/* ===== CARD ===== */
+.menu-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    transition: 0.4s;
+    cursor: pointer;
+    position: relative;
+}
+.menu-card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(211,84,0,0.4);
+    border: 2px solid #d35400;
+}
+.menu-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+.menu-card h3 {
+    padding: 10px;
+    color: #6b3e26;
+}
+.menu-card p {
+    padding: 0 10px 10px;
+    font-size: 14px;
+}
+
+/* ===== BUTTON ===== */
+.menu-card button {
+    margin: 10px auto 15px;
+    display: block;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #6b3e26;
+    color: white;
+    cursor: pointer;
+}
+
+/* ===== BADGE ===== */
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #d35400;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+/* ===== LINK ===== */
+.menu-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* ===== FOOTER (ADDED ONLY THIS) ===== */
+footer{
+    background:#301f0d;
+    color:#fff;
+    padding:40px 30px 15px;
+    margin-top:50px;
+}
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+.footer-box h3{
+    margin-bottom:12px;
+    color:#ffcc9f;
+}
+.footer-box p,
+.footer-box a{
+    font-size:14px;
+    line-height:1.6;
+    color:#ddd;
+    text-decoration:none;
+}
+.footer-box a:hover{
+    color:#ffb570;
+}
+.footer-bottom{
+    text-align:center;
+    margin-top:20px;
+    padding-top:10px;
+    border-top:1px solid rgba(255,255,255,0.2);
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">
+        <img src="p.jpg">
+        <h2>Pranjali’s Cafe</h2>
+    </div>
+    <div class="nav-links">
+        <a href="c_home.html">Home</a>
+        <a href="c_about.html">About</a>
+        <a href="c_menu.html" class="active">Menu</a>
+        <a href="c_gallery.html">Gallery</a>
+        <a href="c_contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Our Menu</h1>
+</section>
+
+<!-- ===== TERI MENU CONTENT (UNCHANGED) ===== -->
+<!-- Beverages -->
+<section class="menu-section">
+<h2>🧋 Beverages</h2>
+<div class="menu-grid">
+<a href="teatype.html" class="menu-card-link">
+<div class="menu-card">
+<div class="badge">See Types</div>
+<img src="tea.jpg">
+<h3>Tea ☕</h3>
+<p>Click to explore all tea types!</p>
+<button>Order Now</button>
+</div>
+</a>
+
+<a href="cold drink.html" class="menu-card-link">
+<div class="menu-card">
+<div class="badge">See All</div>
+<img src="cold.jpg">
+<h3>Cold Drinks ❄️</h3>
+<p>Click to explore all tea types!</p>
+<button>Order Now</button>
+</div>
+</a>
+
+<a href="coffeetype.html" class="menu-card-link">
+<div class="menu-card">
+<div class="badge">See All</div>
+<img src="coffee.jpg">
+<h3>Coffee ☕</h3>
+<p>Click to explore all coffee types!</p>
+<button>Order Now</button>
+</div>
+</a>
+</div>
+</section>
+
+<!-- Snacks -->
+<section class="menu-section">
+<h2>🍟 Snacks & Starters</h2>
+<div class="menu-grid">
+<a href="pizzatype.html" class="menu-card-link"><div class="menu-card"><img src="pizza.jpg"><h3>Pizza 🍕</h3><button>Order Now</button></div></a>
+<a href="burgertype.html" class="menu-card-link"><div class="menu-card"><img src="Burger.jpg"><h3>Burger 🍔</h3><button>Order Now</button></div></a>
+<a href="rollstype.html" class="menu-card-link"><div class="menu-card"><img src="roll.jpg"><h3>Rolls</h3><button>Order Now</button></div></a>
+<a href="sandwichtype.html" class="menu-card-link"><div class="menu-card"><img src="sandwich.jpg"><h3>Sandwich 🥪</h3><button>Order Now</button></div></a>
+<a href="#"><div class="menu-card"><img src="momo.jpg"><h3>Momos</h3><button>Order Now</button></div></a>
+</div>
+</section>
+
+<!-- Desserts -->
+<section class="menu-section">
+<h2>🍰 Desserts</h2>
+<div class="menu-grid">
+<a href="#"><div class="menu-card"><img src="chocolate.jpg"><h3>Chocolate Brownie</h3><button>Order Now</button></div></a>
+<a href="#"><div class="menu-card"><img src="cup cake.jpg"><h3>Cup Cake</h3><button>Order Now</button></div></a>
+<a href="#"><div class="menu-card"><img src="icecream.jpg"><h3>Ice Cream</h3><button>Order Now</button></div></a>
+<a href="#"><div class="menu-card"><img src="Pastry.jpg"><h3>Pastry</h3><button>Order Now</button></div></a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-container">
+<div class="footer-box">
+<h3>Pranjali’s Cafe</h3>
+<p>A cozy place for coffee, food & happy moments ☕</p>
+</div>
+
+<div class="footer-box">
+<h3>Quick Links</h3>
+<p><a href="c_home.html">Home</a></p>
+<p><a href="c_about.html">About</a></p>
+<p><a href="c_menu.html">Menu</a></p>
+<p><a href="c_contact.html">Contact</a></p>
+</div>
+
+<div class="footer-box">
+<h3>Contact</h3>
+<p>Pune, Maharashtra</p>
+<p>+91 98765 43210</p>
+<p>pranjaliscafe@gmail.com</p>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Pranjali’s Cafe | made with☕&❤️
+</div>
+</footer>
+
+</body>
+</html>

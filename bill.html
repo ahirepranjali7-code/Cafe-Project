@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Bill Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fcf9f9;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background:burlywood;
+            width: 380px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #460717;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b1434;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .result p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Product Bill Calculator</h2>
+
+    <label>Product Price</label>
+    <input type="number" id="price" >
+
+    <label>Quantity</label>
+    <input type="number" id="qty" >
+
+    <button onclick="calculate()">Generate Bill</button>
+
+    <div class="result">
+        <p>Total Amount: <span id="total"></span></p>
+        <p>Discount: <span id="discount"></span></p>
+        <p>Final Price: <span id="final"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        var price = document.getElementById("price").value;
+        var qty = document.getElementById("qty").value;
+
+        var total = price * qty;
+        var discount = total * 0.10;
+        var finalPrice = total - discount;
+
+        document.getElementById("total").innerHTML = total;
+        document.getElementById("discount").innerHTML = discount;
+        document.getElementById("final").innerHTML = finalPrice;
+    }
+</script>
+
+</body>
+</html>

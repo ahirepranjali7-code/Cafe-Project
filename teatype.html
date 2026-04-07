@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Types of Tea | Pranjali’s Cafe</title>
+
+<style>
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Times New Roman', Times, serif;
+}
+body{
+    background:#f6f2ee;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:#dfb693;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.brand img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.nav-links a{
+    text-decoration:none;
+    margin-left:18px;
+    font-size:18px;
+    color:black;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    width:0;
+    height:2px;
+    background:black;
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+    width:100%;
+}
+
+/* ===== HERO ===== */
+.hero{
+    height:40vh;
+    background:url("btea.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+}
+
+.hero h1{
+    color:white;
+    font-size:48px;
+    z-index:1;
+    animation:fadeUp 1.5s;
+}
+
+/* ===== TYPES OF TEA SECTION ===== */
+section{
+    padding:50px 40px;
+}
+section h2{
+    margin-bottom:25px;
+    color:#4a2c14;
+    font-size:32px;
+    text-align:center;
+}
+
+/* ===== GRID ===== */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+/* ===== CARD ===== */
+.menu-card{
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+}
+.menu-card:hover{
+    transform:translateY(-12px) scale(1.04);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+}
+.menu-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+.menu-card h3{
+    padding:10px;
+    color:#6b3e26;
+}
+.menu-card p{
+    padding:0 10px 10px;
+    font-size:14px;
+    color:#555;
+    line-height:1.5;
+}
+.menu-card button{
+    margin:10px auto 15px;
+    display:block;
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#6b3e26;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+.menu-card button:hover{
+    background:#d35400;
+    transform:scale(1.1);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background:#2b1a0f;
+    color:#eee;
+    padding:60px 40px 20px;
+}
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+}
+.footer h3{color:#f3c89b;margin-bottom:15px;}
+.footer-links a{
+    display:block;
+    text-decoration:none;
+    color:#eee;
+    margin-bottom:10px;
+    transition:.3s;
+}
+.footer-links a:hover{
+    color:#f3c89b;padding-left:6px;
+.footer-social span{
+    width:40px;height:40px;
+    background:#6b3e26;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    margin-right:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+.footer-social span:hover{
+    background:#d35400;
+    transform:translateY(-5px);
+}
+.footer-bottom{
+    margin-top:40px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    font-size:14px;
+    color:#ccc;
+}
+}
+/* ===== ANIMATION ===== */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .hero h1{
+        font-size:36px;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">
+        <img src="p.jpg" alt="Pranjali’s Cafe Logo">
+        <h2>Pranjali’s Cafe</h2>
+    </div>
+    <div class="nav-links">
+        <a href="c_home.html">Home</a>
+        <a href="c_about.html">About</a>
+        <a href="c_menu.html" class="active">Menu</a>
+        <a href="c_gallery.html">Gallery</a>
+        <a href="c_contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Our Tea Selection</h1>
+</section>
+
+<!-- TYPES OF TEA -->
+<section>
+  <h2>🍵 Types of Tea</h2>
+  <div class="menu-grid">
+    
+    <div class="menu-card">
+      <img src="black-tea.jpg" alt="Black Tea">
+      <h3>Black Tea</h3>
+      <p>Strong, bold, and full-bodied. Perfect for mornings!</p>
+      <button>Order Now</button>
+    </div>
+    <div class="menu-card">
+    <img src="l tea.jpg">
+    <h3>Lemon Tea</h3>
+    <p>A refreshing sip of citrusy goodness to brighten your day!</p>
+    <button>Order Now</button>
+</div>
+
+    <div class="menu-card">
+      <img src="green tea.jpg" alt="Green Tea">
+      <h3>Green Tea</h3>
+      <p>Fresh and light, rich in antioxidants and flavor.</p>
+      <button>Order Now</button>
+    </div>
+
+    <div class="menu-card">
+      <img src="oolong tea.jpg" alt="Oolong Tea">
+      <h3>Oolong Tea</h3>
+      <p>Balanced taste between black and green tea, aromatic.</p>
+      <button>Order Now</button>
+    </div>
+
+    <div class="menu-card">
+      <img src="herbal tea.webp" alt="Herbal Tea">
+      <h3>Herbal Tea</h3>
+      <p>Caffeine-free, relaxing, with natural herbs and flavors.</p>
+      <button>Order Now</button>
+    </div>
+
+    <div class="menu-card">
+      <img src="white tea.jpg" alt="White Tea">
+      <h3>White Tea</h3>
+      <p>Delicate and mild, subtle floral notes, very premium.</p>
+      <button>Order Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <footer class="footer">
+<div class="footer-container">
+<div>
+    <h3>Pranjali’s Cafe</h3>
+    <p>Brewing happiness one cup at a time.</p>
+</div>
+<div class="footer-links">
+    <h3>Quick Links</h3>
+    <a href="#">Home</a>
+    <a href="c_about.html">About</a>
+    <a href="c_menu.html">Menu</a>
+    <a href="c_gallery.html">Gallery</a>
+    <a href="c_contact.html">Contact</a>
+</div>
+<div>
+    <h3>Contact</h3>
+    <p>📍 Maharashtra, India</p>
+    <p>📞 +91 98765 43210</p>
+    <div class="footer-social">
+        <span>📷</span><span>📘</span><span>💬</span>
+    </div>
+</div>
+</div>
+<div class="footer-bottom">
+© 2026 Pranjali’s Cafe | Made with ☕ & ❤️
+</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Function</h3>
+    <script>
+        function add()
+        {
+            var a=10,b=20,c;
+            c=a+b;
+            document.writeln(c)
+        } 
+        add()
+    </script><hr>
+    <h3>function with parameter</h3>
+    <script>
+        function add(a,b)
+        {
+            var c=a+b;
+            document.write(c);
+        }
+        add(30,20)
+    </script><hr>
+    <h3>function with return</h3>
+    <script>
+        function add(a,b)
+        {
+            return a+b;
+        }
+        var r=add(20,30);
+        document.writeln(r);
+    </script><hr>
+    <h3>alert function popup window</h3>
+    <script>
+        function validation(){
+        var age=19;
+        if(age>18)
+        {
+            alert("eligible for the vote.");
+        }
+        else{
+            alert("not eligible for the vote.");
+        }
+    }
+    validation();
+    </script><hr>
+    <h3>prompt function input form user</h3>
+    <script>
+        function msg()
+        {
+            var name=prompt("enter your name");
+            alert("hello bebyyyyyy❤️"+name);
+        }
+        msg();
+    </script><hr>
+    <h3>onclick event perform</h3>
+    <button onclick="login()">login</button>
+<script>
+    function login()
+    {
+        var username=prompt("enter the username");
+        var password=prompt("enter the password");
+        if(username=="pranjali" && password==ahire2204)
+        {
+            alert("login successfully");
+        }
+        else{
+            alert("login failed");
+        }
+    }
+</script><hr>
+<h3>sum button task</h3>
+<button onclick="sum()">Sum</button>
+<script>
+function sum()
+{
+    var a=parseInt(prompt("enter the num1"));
+     var b=parseInt(prompt("enter the num2"));
+    var c=a+b;
+    alert("sum of"+c);
+}
+</script>
+</body>
+</html>
